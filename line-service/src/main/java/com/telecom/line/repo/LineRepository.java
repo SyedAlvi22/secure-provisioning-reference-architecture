@@ -1,0 +1,1 @@
+package com.telecom.line.repo; import com.telecom.line.domain.LineEntity; import org.springframework.data.jpa.repository.JpaRepository; import java.util.Optional; public interface LineRepository extends JpaRepository<LineEntity,Long>{ Optional<LineEntity> findByLineRef(String lineRef);} 

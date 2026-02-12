@@ -1,0 +1,1 @@
+package com.telecom.risk; import org.springframework.boot.SpringApplication; import org.springframework.boot.autoconfigure.SpringBootApplication; @SpringBootApplication public class RiskGateApplication { public static void main(String[] args){SpringApplication.run(RiskGateApplication.class,args);} }

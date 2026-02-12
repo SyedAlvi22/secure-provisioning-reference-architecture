@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: telecom
+      POSTGRES_PASSWORD: telecom
+    ports: ["5432:5432"]
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+  subscriber-service:
+    build:
+      context: .
+      dockerfile: subscriber-service/Dockerfile
+    environment: { DB_HOST: postgres }
+    depends_on: [postgres]
+    ports: ["8081:8081"]
+  line-service:
+    build:
+      context: .
+      dockerfile: line-service/Dockerfile
+    environment: { DB_HOST: postgres }
+    depends_on: [postgres]
+    ports: ["8082:8082"]
+  sim-service:
+    build:
+      context: .
+      dockerfile: sim-service/Dockerfile
+    environment:
+      DB_HOST: postgres
+      risk.url: http://risk-gate-service:8084
+      subscriber.url: http://subscriber-service:8081
+    depends_on: [postgres, risk-gate-service, subscriber-service]
+    ports: ["8083:8083"]
+  risk-gate-service:
+    build:
+      context: .
+      dockerfile: risk-gate-service/Dockerfile
+    ports: ["8084:8084"]
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    depends_on: [subscriber-service, line-service, sim-service, risk-gate-service]
+    ports: ["8080:8080"]

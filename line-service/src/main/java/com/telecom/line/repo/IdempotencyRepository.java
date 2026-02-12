@@ -1,0 +1,1 @@
+package com.telecom.line.repo; import com.telecom.line.domain.IdempotencyRecord; import org.springframework.data.jpa.repository.JpaRepository; public interface IdempotencyRepository extends JpaRepository<IdempotencyRecord,String>{}
