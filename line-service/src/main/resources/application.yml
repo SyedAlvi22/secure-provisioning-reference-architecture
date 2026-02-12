@@ -1,0 +1,10 @@
+server:
+  port: 8082
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/line_db
+    username: telecom
+    password: telecom
+  jpa:
+    hibernate:
+      ddl-auto: validate

@@ -1,0 +1,27 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: subscriber
+          uri: http://subscriber-service:8081
+          predicates: [ Path=/api/subscribers/** ]
+          filters: [ RewritePath=/api/(?<segment>.*), /${segment} ]
+        - id: line
+          uri: http://line-service:8082
+          predicates: [ Path=/api/lines/** ]
+          filters: [ RewritePath=/api/(?<segment>.*), /${segment} ]
+        - id: sim
+          uri: http://sim-service:8083
+          predicates: [ Path=/api/sim/** ]
+          filters: [ RewritePath=/api/(?<segment>.*), /${segment} ]
+        - id: risk
+          uri: http://risk-gate-service:8084
+          predicates: [ Path=/api/risk/** ]
+          filters: [ RewritePath=/api/(?<segment>.*), /${segment} ]
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

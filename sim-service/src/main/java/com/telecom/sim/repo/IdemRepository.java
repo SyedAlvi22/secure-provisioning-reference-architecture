@@ -1,0 +1,1 @@
+package com.telecom.sim.repo; import com.telecom.sim.domain.IdempotencyRecord; import org.springframework.data.jpa.repository.JpaRepository; public interface IdemRepository extends JpaRepository<IdempotencyRecord,String>{}

@@ -1,0 +1,1 @@
+package com.telecom.sim.domain; import jakarta.persistence.*; @Entity @Table(name="otp_challenges") public class OtpChallenge { @Id private String subscriberRef; @Column(nullable=false) private String code; public OtpChallenge(){} public OtpChallenge(String s,String c){subscriberRef=s;code=c;} public String getCode(){return code;} }

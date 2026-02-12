@@ -1,0 +1,3 @@
+CREATE DATABASE subscriber_db;
+CREATE DATABASE line_db;
+CREATE DATABASE sim_db;

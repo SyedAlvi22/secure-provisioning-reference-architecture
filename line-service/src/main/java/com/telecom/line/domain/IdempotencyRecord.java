@@ -1,0 +1,2 @@
+package com.telecom.line.domain; import jakarta.persistence.*;
+@Entity @Table(name="idempotency_records") public class IdempotencyRecord { @Id private String id; @Column(nullable=false) private String operationType; @Column(nullable=false) private String targetRef; public IdempotencyRecord(){} public IdempotencyRecord(String id,String operationType,String targetRef){this.id=id;this.operationType=operationType;this.targetRef=targetRef;} }

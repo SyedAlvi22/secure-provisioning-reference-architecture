@@ -1,0 +1,2 @@
+package com.telecom.risk.api; import com.telecom.risk.service.RiskService; import org.springframework.web.bind.annotation.*; import java.util.Map;
+@RestController @RequestMapping("/risk") public class RiskController { private final RiskService riskService; public RiskController(RiskService riskService){this.riskService=riskService;} @PostMapping("/evaluate") public Map<String,String> evaluate(@RequestBody Map<String,String> body){ return riskService.evaluate(body.get("subscriberRef"), body.get("operation")); }}

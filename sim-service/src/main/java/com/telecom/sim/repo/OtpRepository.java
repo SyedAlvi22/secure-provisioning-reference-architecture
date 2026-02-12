@@ -1,0 +1,1 @@
+package com.telecom.sim.repo; import com.telecom.sim.domain.OtpChallenge; import org.springframework.data.jpa.repository.JpaRepository; public interface OtpRepository extends JpaRepository<OtpChallenge,String>{}
